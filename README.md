@@ -12,7 +12,7 @@ python frm_detr.py
 - [modules/PlainUSR.py](modules/PlainUSR.py) provides RepMBConv.
 - [modules/transformer.py](modules/transformer.py) implements the FogMALA encoder layer.
 
-The C2f-RMBC and GCConv modules import their base layers from the installed Ultralytics package. Use the example YAML as a template for describing your own detection dataset. [Dataset template](dataset.example.yaml)
+The C2f-RMBC and GCConv modules import their base layers from the installed Ultralytics package.
 
 ## Attribution
 
