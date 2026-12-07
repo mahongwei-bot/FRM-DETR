@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.idea/
+.vscode/
+runs/
+datasets/
+weights/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.cache
+/FRM-DETR.yaml
+/ultralytics/
