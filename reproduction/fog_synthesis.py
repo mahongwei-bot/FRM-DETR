@@ -14,7 +14,7 @@ IMG_EXTS = (".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp")
 
 def estimate_airlight(img_bgr: np.ndarray, depth_m: np.ndarray,
                       far_percentile: float = 95.0, topk: int = 500) -> np.ndarray:
-    """用“最远处区域 + 最亮像素”估计空气光 A，返回 BGR float32(0..1)"""
+    """Estimate BGR airlight from bright pixels in the far depth region."""
     H, W = depth_m.shape
     far_thr = np.percentile(depth_m, far_percentile)
     mask_far = depth_m >= far_thr
@@ -40,7 +40,7 @@ def add_sea_fog(img_bgr: np.ndarray,
                 t_blur_ksize: int = 21,
                 noise_strength: float = 0.02,
                 depth_clip_percentile: float = 99.0):
-    """返回 (foggy_uint8_bgr, transmission_float32)"""
+    """Return the foggy BGR image and the transmission map."""
     H, W = img_bgr.shape[:2]
 
     if depth_m.shape != (H, W):

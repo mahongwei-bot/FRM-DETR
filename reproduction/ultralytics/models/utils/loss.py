@@ -165,7 +165,6 @@ class DETRLoss(nn.Module):
             loss[name_giou] = self.iou_ratio * (loss[name_giou].sum() / len(gt_bboxes)) + (1.0 - self.iou_ratio) * ((1.0 - nwd).sum() / len(gt_bboxes))
         elif self.gcd_loss:
             gcd = gcd_loss(pred_bboxes, gt_bboxes)
-            # 现在不需要乘以0.0002了
             loss[name_giou] = self.iou_ratio * (loss[name_giou].sum() / len(gt_bboxes)) + (1.0 - self.iou_ratio) * ((1.0 - gcd).sum() / len(gt_bboxes))
         else:
             loss[name_giou] = loss[name_giou].sum() / len(gt_bboxes)

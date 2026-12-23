@@ -2,9 +2,9 @@
 
 The [reproduction directory](reproduction) contains the [detector configuration](reproduction/models/FRM-DETR.yaml), [custom layers](reproduction/ultralytics/nn/extra_modules), a bundled Ultralytics runtime and command-line tools. The original standalone module demo is retained separately at the repository root.
 
-## Checkpoint requests
+## Trained weights
 
-To request trained weights, contact the corresponding author, Chang Lin, via the correspondence address in the paper. Specify the model, dataset (original iShip-1, synthetic-fog iShip-1 or IWSD), table or figure and, if applicable, seed. Ask for the checkpoint hash, class order and run configuration with the file. No trained checkpoints or dataset images are distributed in this repository. Only load trusted PyTorch checkpoints. An earlier MALA checkpoint is incompatible with claims about FogMALA.
+The trained model weights are available from the corresponding author, Chang Lin ([linchanpt@163.com](mailto:linchanpt@163.com)), upon reasonable request.
 
 ## Setup
 
@@ -30,7 +30,7 @@ python fog_synthesis.py --images clear/val/images --depth depth/val --output fog
 python fog_synthesis.py --images clear/test/images --depth depth/test --output fog/test/images --seed 2
 ```
 
-[The script](reproduction/fog_synthesis.py) samples beta from 0.01, 0.015, 0.02, 0.025 and 0.03, applies vertical modulation, low-frequency noise and smoothing, and records each assignment in images_beta.csv beside the output directory. Use e.g. `--beta 0.03` for fixed strength. Seeds above illustrate a repeatable new generation. Exact historical pixels require the original inputs, depth arrays and random state.
+[The script](reproduction/fog_synthesis.py) samples beta from 0.01, 0.015, 0.02, 0.025 and 0.03, applies vertical modulation, low-frequency noise and smoothing, and records each assignment in images_beta.csv beside the output directory. Use e.g. `--beta 0.03` for fixed strength. The seeds are examples. For repeatable synthesis, use the same source images, depth arrays, file order, seed and software versions.
 
 ## Train, evaluate and predict
 
@@ -43,7 +43,7 @@ python run.py val --weights runs/frm_s0/weights/best.pt --data fog/data.yaml --s
 python run.py predict --weights runs/frm_s0/weights/best.pt --source fog/test/images --conf 0.2 --device 0
 ```
 
-Verify the encoder is TransformerEncoderLayer_FogMALA. Use the same checkpoint for quantitative and qualitative evaluation of a given run.
+Verify the encoder is TransformerEncoderLayer_FogMALA. Use the same trusted checkpoint for quantitative and qualitative evaluation of a given run.
 
 ## Forward-pass FPS
 
@@ -59,9 +59,9 @@ python benchmark.py --weights runs/frm_s0/weights/best.pt --device 0 --imgsz 640
 python heatmap.py --weights runs/frm_s0/weights/best.pt --image fog/test/images/example.jpg --layer 20 --conf 0.2 --output cam.png --device 0
 ```
 
-[heatmap.py](reproduction/heatmap.py) is a reconstructed FRM-DETR visualization utility. The historical plotting script is unavailable. This example does not establish the original Fig. 8 settings or reproduce its scores. The script uses an unfused FP32 model in evaluation mode, square RGB resize, division by 255, and the sum of the highest class probabilities for queries above threshold (up to --topk). Layer 20 is the P3 fusion output. Heatmaps are normalized over the entire image. Boxes and gradients come from one forward pass. The PNG is accompanied by JSON with checkpoint and image SHA-256 hashes, arguments, class IDs, raw scores and normalized center-format boxes. Review local paths before sharing JSON. Other detectors require their own adapters.
+[heatmap.py](reproduction/heatmap.py) generates full-frame FRM-DETR visualizations. This reimplementation uses example settings. The original Fig. 8 script is unavailable, so its exact settings and scores remain unverified. The script uses an unfused FP32 model in evaluation mode, square RGB resize, division by 255, and the sum of the highest class probabilities for queries above threshold (up to --topk). Layer 20 is the P3 fusion output. Heatmaps are normalized over the entire image. Boxes and gradients come from one forward pass. The PNG is accompanied by JSON with checkpoint and image SHA-256 hashes, arguments, class IDs, raw scores and normalized center-format boxes. Review local paths before sharing JSON. Other detectors require their own adapters.
 
-## Original module demo
+## Standalone module demo
 
 The root demo checks individual modules in a separate environment with a compatible installed Ultralytics package.
 

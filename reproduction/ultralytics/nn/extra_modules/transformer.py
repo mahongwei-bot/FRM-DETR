@@ -12,8 +12,7 @@ __all__ = ['TransformerEncoderLayer_FogMALA']
 class FogAwareGate(nn.Module):
     """
     Fog-aware contrast gate.
-    利用局部均值和局部方差估计特征退化程度，
-    对低对比度雾区进行自适应增强。
+    Compute feature gains from local means and pooled squared residuals.
     """
     def __init__(self, channels, reduction=16):
         super().__init__()
@@ -40,8 +39,7 @@ class FogAwareGate(nn.Module):
 class DetailAwareFFN(nn.Module):
     """
     Detail-aware FFN.
-    在原始 1×1 FFN 中加入 3×3 深度卷积，
-    增强雾天小目标的局部纹理和边缘表达。
+    Apply a 3x3 depthwise convolution between the two pointwise projections.
     """
     def __init__(self, c1, cm, act=nn.GELU(), dropout=0.0):
         super().__init__()
@@ -69,20 +67,17 @@ class DetailAwareFFN(nn.Module):
 class TransformerEncoderLayer_FogMALA(nn.Module):
     """
     Fog-aware MALA Transformer Encoder Layer.
-    去掉残差缩放后的版本。
+    Use unscaled residual connections.
     """
 
     def __init__(self, c1, cm=2048, num_heads=8, dropout=0.0,
                  act=nn.GELU(), normalize_before=False):
         super().__init__()
 
-        # 原始 MALA 注意力
         self.attn = MALA(c1, num_heads=num_heads)
 
-        # 新增：雾感知门控
         self.fog_gate = FogAwareGate(c1, reduction=16)
 
-        # 改进：细节增强 FFN
         self.ffn = DetailAwareFFN(c1, cm, act=act, dropout=dropout)
 
         self.norm1 = LayerNorm(c1)
@@ -261,7 +256,7 @@ class TransformerEncoderLayer_MALA(nn.Module):
 
         self.act = act
         self.normalize_before = normalize_before
-        self.alpha = nn.Parameter(torch.ones(1, c1, 1, 1) * 0.1)  # 新增
+        self.alpha = nn.Parameter(torch.ones(1, c1, 1, 1) * 0.1)
 
     def forward_post(self, src, src_mask=None, src_key_padding_mask=None, pos=None):
         """Performs forward pass with post-normalization."""
