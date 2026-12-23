@@ -1,0 +1,6 @@
+runs/
+.settings/
+__pycache__/
+*.pt
+*.npy
+*.pyc

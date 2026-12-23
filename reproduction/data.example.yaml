@@ -1,0 +1,13 @@
+# Place this YAML in the iShip-1 dataset root, or set path to the absolute dataset root.
+# Each split has sibling images/ and labels/ directories.
+train: train/images
+val: val/images
+test: test/images
+
+names:
+  0: Bulk Carrier
+  1: Cargo Ship
+  2: Fishing Vessel
+  3: Passenger Ship
+  4: Pleasure Craft
+  5: Other Ship
